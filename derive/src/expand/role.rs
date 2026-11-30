@@ -158,7 +158,8 @@ fn identifier_accessor(item: &DeriveInput, index: usize, runtime: &TokenStream) 
             let model = value
                 .downcast::<Self>()
                 .map_err(|failure| failure.into_parts().0)?;
-            Ok(&model.#member)
+            let identifier: &#runtime::__private::qubit_id::Id = &model.#member;
+            Ok(identifier)
         }
     }
 }
