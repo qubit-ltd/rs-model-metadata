@@ -11,10 +11,6 @@
 use std::collections::HashMap;
 
 use bigdecimal::BigDecimal;
-use chrono::DateTime;
-use chrono::NaiveDateTime;
-use chrono::NaiveTime;
-use chrono::Utc;
 use qubit_reflect::ReflectionContext;
 use qubit_reflect::TypeDescriptor;
 use qubit_reflect::descriptor::TypeKind;
@@ -23,6 +19,9 @@ use qubit_validator::BindErrorKind;
 use qubit_validator::BoundValidator;
 use qubit_validator::InputType;
 use qubit_validator::ValidatorRegistry;
+use time::PrimitiveDateTime;
+use time::Time;
+use time::UtcDateTime;
 
 use super::execution_declaration::ExecutionDeclaration;
 use super::field_rule_binding::FieldExecution;
@@ -390,9 +389,9 @@ fn validate_constraint_input(
         let accepted = match constraint {
             ConstraintMetadata::Decimal(_) => input == InputType::of::<BigDecimal>(),
             ConstraintMetadata::Time(_) => {
-                input == InputType::of::<DateTime<Utc>>()
-                    || input == InputType::of::<NaiveDateTime>()
-                    || input == InputType::of::<NaiveTime>()
+                input == InputType::of::<UtcDateTime>()
+                    || input == InputType::of::<PrimitiveDateTime>()
+                    || input == InputType::of::<Time>()
             }
             _ => true,
         };

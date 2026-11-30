@@ -16,7 +16,7 @@ duplicate-setter = []
 mismatch = []
 
 [dependencies]
-qubit-model-derive = { path = "../../../", version = "^0.2" }
-model_runtime = { package = "qubit-model-metadata", path = "../../../../", features = ["generic"] , version = "^0.2" }
-qubit-reflect = { version = "^0.2" }
+qubit-model-derive = { path = "../../../", version = "^0.3" }
+model_runtime = { package = "qubit-model-metadata", path = "../../../../", features = ["generic"] , version = "^0.3" }
+qubit-reflect = { version = "^0.3", path = "../../../../../rs-reflect" }
 serde = { version = "^1.0", features = ["derive"] }

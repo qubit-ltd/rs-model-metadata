@@ -2,7 +2,7 @@
 
 [简体中文](user_guide.zh_CN.md) · [Design](design.md) · [README](../README.md) · [Runtime guide](../../doc/user_guide.md)
 
-This guide covers the 0.2.0 workspace contract for application authors. Declare a
+This guide covers the 0.3.0 workspace contract for application authors. Declare a
 model once, inspect its metadata, and let explicit consumers implement validation,
 querying, or persistence. Rust 1.94 and edition 2024 are required. These manifests use
 `publish = false`; use the checkout dependencies below.
@@ -46,10 +46,10 @@ for local consumer examples; published dependencies use crates.io versions.
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.2", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.2", path = "../rs-model-metadata/derive" }
+qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
 qubit-id = "0.7"
-qubit-reflect = "0.2"
+qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 ```
 
 ## A user with safe output and discoverable properties
@@ -267,7 +267,7 @@ external naming mechanism. `rs-reflect` retains its independent protocol version
 | --- | --- |
 | Outer Map entry count | Generated readable `HashMap`/`BTreeMap` length adapter; field path reports |
 | Decimal / Money | Exact `BigDecimal`, including Option; scale, `DECIMAL(p,s)` precision and range; no rounding |
-| Time precision | `DateTime<Utc>`, `NaiveDateTime`, `NaiveTime`: second/millisecond/microsecond/nanosecond; `NaiveDate` is rejected |
+| Time precision | `UtcDateTime`, `PrimitiveDateTime`, `Time`: second/millisecond/microsecond/nanosecond; `Date` is rejected |
 | Option | `None` skips inner constraints; `Some` executes; build still checks the concrete type |
 | Selector constraints/dependencies; MapKey/MapValue; container model interiors | `UnsupportedExecution`; outer support does not imply inner traversal |
 | Enum/raw wrappers and recursive paths | Reachable work is discovered; unsupported use paths fail both capabilities and plan construction; no-work wrappers can pass |

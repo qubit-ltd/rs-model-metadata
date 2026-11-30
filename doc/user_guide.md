@@ -4,7 +4,7 @@
 
 ## Purpose and audience
 
-This guide covers the 0.2.0 contract for framework authors. It uses a
+This guide covers the 0.3.0 contract for framework authors. It uses a
 user-directory scenario: inspect a model, resolve its indexed declarations, then
 bind optional execution services explicitly. Rust 1.94 and edition 2024 are
 required. The default feature set is empty; `generic`, `validation`, and `codec`
@@ -64,10 +64,10 @@ are needed for local consumer examples; published dependencies use crates.io ver
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.2", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.2", path = "../rs-model-metadata/derive" }
+qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
 qubit-id = "0.7"
-qubit-reflect = "0.2"
+qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 ```
 
 For a library that only needs stable identity values, install the standalone
@@ -76,7 +76,7 @@ ID protocol directly:
 <!-- example: core/model-id -->
 ```toml
 [dependencies]
-qubit-model-id = { version = "0.2", path = "../rs-model-metadata/model-id" }
+qubit-model-id = { version = "0.3", path = "../rs-model-metadata/model-id" }
 ```
 
 Use `qubit_model_id::{ModelId, ModelIdBuf, ModelIdError}` in that library.
@@ -230,9 +230,9 @@ independent programs**, declare execution API dependencies from the same checkou
 <!-- example: validation -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.2", path = "../rs-model-metadata", features = ["validation"] }
-qubit-model-derive = { version = "0.2", path = "../rs-model-metadata/derive" }
-qubit-reflect = "0.2"
+qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", features = ["validation"] }
+qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
+qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 qubit-validator = "0.1.0"
 
 ```
@@ -364,9 +364,9 @@ must execute the descriptor with a value of its exact registered type.
 <!-- example: codec -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.2", path = "../rs-model-metadata", features = ["codec"] }
-qubit-model-derive = { version = "0.2", path = "../rs-model-metadata/derive" }
-qubit-reflect = "0.2"
+qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", features = ["codec"] }
+qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
+qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 qubit-codec = { version = "0.17", features = ["registry"] }
 ```
 
@@ -796,7 +796,7 @@ available through `rule.id().as_str()`.
 | Outer `#[sequence(unique_items)]` | Supported for generated `Vec<T>` or `[T; N]` with a borrowed-slice getter and `T: PartialEq + 'static`; requires an element equality adapter. First repeated element reports `field[second_index]` and `first_index`. |
 | Outer `#[map(min_entries = ..., max_entries = ...)]` | Counts a `HashMap<K, V>` or `BTreeMap<K, V>` through a generated, readable borrowed getter adapter; reports on the field path. |
 | `#[decimal(...)]` / `#[money(...)]` | Executes on an exact `BigDecimal` value or optional value; scale, precision, and exact range are checked without rounding. |
-| `#[time(precision = ...)]` | Executes on `DateTime<Utc>`, `NaiveDateTime`, or `NaiveTime`, including optional values; checks exact second, millisecond, microsecond, or nanosecond resolution. `NaiveDate` is rejected at build time. |
+| `#[time(precision = ...)]` | Executes on `UtcDateTime`, `PrimitiveDateTime`, or `Time`, including optional values; checks exact second, millisecond, microsecond, or nanosecond resolution. `Date` is rejected at build time. |
 | Selector rules with dependencies, unknown/custom collection shapes, owned collection getter, or unavailable borrowing adapter | `UnsupportedExecution` at build time |
 | Missing map length or sequence equality adapter, unsupported temporal type, or mismatched scalar input | `UnsupportedExecution` at build time |
 | Internal constraints on a transparent one-field tuple `Value` | Bind and execute through the sole field; an absent optional value skips it |
@@ -825,7 +825,7 @@ wrappers without execution work can produce an empty valid plan.
 
 The downstream `rs-platform` testkit exercises real `CredentialInfo` under an
 optional wrapper and at two separate paths. Its `PersonInfo.delete_time`
-constraint uses the supported `DateTime<Utc>` shape; a valid plan checks a
+constraint uses the supported `UtcDateTime` shape; a valid plan checks a
 present value and skips `None`. Plan construction still checks the declaration
 and concrete input type before any instance is inspected.
 The production `User` plan also binds `Email`'s transparent field constraint:
@@ -916,7 +916,7 @@ fn main() {
 | --- | --- |
 | Outer Map entry count | Generated readable `HashMap`/`BTreeMap` length adapter; field path reports |
 | Decimal / Money | Exact `BigDecimal`, including Option; scale, `DECIMAL(p,s)` precision and range; no rounding |
-| Time precision | `DateTime<Utc>`, `NaiveDateTime`, `NaiveTime`: second/millisecond/microsecond/nanosecond; `NaiveDate` is rejected |
+| Time precision | `UtcDateTime`, `PrimitiveDateTime`, `Time`: second/millisecond/microsecond/nanosecond; `Date` is rejected |
 | Option | `None` skips inner constraints; `Some` executes; build still checks the concrete type |
 | Transparent one-field tuple `Value` | A supported constraint on its sole field executes; an absent optional value skips it |
 | Selector dependencies; custom/unknown containers; collection model interiors; selectors in enum payloads | `UnsupportedExecution`; outer support does not imply deeper traversal |

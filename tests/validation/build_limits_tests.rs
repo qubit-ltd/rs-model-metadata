@@ -10,7 +10,6 @@
 
 use std::sync::Arc;
 
-use chrono::NaiveDate;
 use qubit_model_derive::Model;
 use qubit_model_metadata::metadata::TypeMetadata;
 use qubit_model_metadata::registry::ModelRegistry;
@@ -21,6 +20,7 @@ use qubit_model_metadata::validation::ValidationBuildLimitKind;
 use qubit_model_metadata::validation::ValidationCapabilities;
 use qubit_model_metadata::validation::ValidationPlan;
 use qubit_validator::ValidatorRegistry;
+use time::Date;
 
 #[Model(id = "budget.SharedLeaf")]
 struct SharedLeaf {
@@ -36,7 +36,7 @@ struct IsolatedRoot {
 #[Model(no_serialize, no_deserialize)]
 struct UnsupportedRoot {
     #[time(precision = second)]
-    created: NaiveDate,
+    created: Date,
 }
 
 macro_rules! binary_models {

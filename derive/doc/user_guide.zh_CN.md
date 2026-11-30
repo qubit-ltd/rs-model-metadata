@@ -2,7 +2,7 @@
 
 [English](user_guide.md) · [设计文档](design.zh_CN.md) · [README](../README.zh_CN.md) · [运行时指南](../../doc/user_guide.zh_CN.md)
 
-本指南面向已有 Rust 开发经验的领域模型作者，适用于 0.2.0。需要声明某项业务语义时，可直接查[功能速查](#功能速查)；初次使用请先看实战场景，再看[元数据消费指南](../../doc/user_guide.zh_CN.md)。
+本指南面向已有 Rust 开发经验的领域模型作者，适用于 0.3.0。需要声明某项业务语义时，可直接查[功能速查](#功能速查)；初次使用请先看实战场景，再看[元数据消费指南](../../doc/user_guide.zh_CN.md)。
 
 ## 它解决什么问题
 
@@ -27,10 +27,10 @@ edition = "2024"
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.2", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.2", path = "../rs-model-metadata/derive" }
+qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
 qubit-id = "0.7"
-qubit-reflect = "0.2"
+qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 ```
 
 ## 实战场景：声明用户与人员资料的业务关系
@@ -307,14 +307,14 @@ struct Invoice {
     #[decimal(precision = 8, scale = 2, min = "0.00")]
     amount: BigDecimal,
     #[time(precision = second)]
-    issued_at: DateTime<Utc>,
+    issued_at: UtcDateTime,
     #[map(min_entries = 1, max_entries = 3)]
     #[map_key(text(max_chars = 8))]
     labels: HashMap<String, String>,
 }
 ```
 
-片段需引入 `Model`、`bigdecimal::BigDecimal`、`chrono::{DateTime, Utc}` 和
+片段需引入 `Model`、`bigdecimal::BigDecimal`、`time::UtcDateTime` 和
 `std::collections::HashMap`。当前验证后端可检查准确的 BigDecimal、受支持时间类型及
 Map 外层条目数；`map_key` 的标准约束虽然会被保留，当前执行后端会明确返回
 `UnsupportedExecution`。需要它时应换用支持该声明的消费者，而不是假定宏会执行。

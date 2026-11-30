@@ -27,7 +27,7 @@ use super::validation_build_error_kind::ValidationBuildErrorKind;
 /// # Examples
 ///
 /// ```
-/// use chrono::NaiveDate;
+/// use time::Date;
 /// use qubit_model_derive::Model;
 /// use qubit_model_metadata::metadata::TypeMetadata;
 /// use qubit_model_metadata::registry::ModelRegistry;
@@ -38,8 +38,8 @@ use super::validation_build_error_kind::ValidationBuildErrorKind;
 ///
 /// #[Model(no_serialize, no_deserialize)]
 /// struct Record {
-///     #[time(precision = second)] created: NaiveDate,
-///     #[time(precision = second)] updated: NaiveDate,
+///     #[time(precision = second)] created: Date,
+///     #[time(precision = second)] updated: Date,
 /// }
 /// # fn main() {
 /// let root = TypeMetadata::of::<Record>();
@@ -47,7 +47,7 @@ use super::validation_build_error_kind::ValidationBuildErrorKind;
 /// let graph = StructureResolver::for_static_roots(models, [root])
 ///     .resolve().expect("valid record structure");
 /// let errors = ValidationCapabilities::check(root, &graph)
-///     .expect_err("NaiveDate precision execution is unsupported");
+///     .expect_err("Date precision execution is unsupported");
 /// assert_eq!(errors.len(), 2);
 /// for diagnostic in &errors {
 ///     assert_eq!(diagnostic.kind(), ValidationBuildErrorKind::UnsupportedExecution);

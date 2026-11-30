@@ -18,10 +18,6 @@ use std::num::NonZeroUsize;
 use std::sync::Arc;
 
 use bigdecimal::BigDecimal;
-use chrono::DateTime;
-use chrono::NaiveDate;
-use chrono::NaiveTime;
-use chrono::Utc;
 use qubit_model_derive::Enum;
 use qubit_model_derive::Model;
 use qubit_model_derive::ModelImpl;
@@ -67,6 +63,11 @@ use qubit_validator::ValidatorSignature;
 use qubit_validator::ViolationCode;
 use qubit_validator::ViolationDraft;
 use qubit_validator::ViolationParam;
+use time::Date;
+use time::Time;
+use time::UtcDateTime;
+use time::format_description::well_known::Rfc3339;
+use time::macros::format_description;
 
 #[Model(id = "validation.TestModel")]
 struct TestModel {
@@ -1440,14 +1441,14 @@ struct DecimalCapacityFixture {
 #[Model(no_redact, no_display, no_debug, no_serialize, no_deserialize)]
 struct ScalarTimeFixture {
     #[time(precision = second)]
-    instant: DateTime<Utc>,
+    instant: UtcDateTime,
     #[time(precision = millisecond)]
-    local: NaiveTime,
+    local: Time,
 }
 
 #[ModelImpl]
 impl ScalarTimeFixture {
-    pub fn instant(&self) -> &DateTime<Utc> {
+    pub fn instant(&self) -> &UtcDateTime {
         &self.instant
     }
 }
@@ -1457,9 +1458,9 @@ struct ScalarOptionalFixture {
     #[decimal(scale = 2)]
     amount: Option<BigDecimal>,
     #[time(precision = second)]
-    instant: Option<DateTime<Utc>>,
+    instant: Option<UtcDateTime>,
     #[time(precision = second)]
-    local: Option<NaiveTime>,
+    local: Option<Time>,
 }
 
 #[Model(no_redact, no_display, no_debug, no_serialize, no_deserialize)]
@@ -1473,7 +1474,7 @@ struct ScalarOrderFixture {
 #[Model(no_redact, no_display, no_debug, no_serialize, no_deserialize)]
 struct ScalarUnsupportedTimeFixture {
     #[time(precision = second)]
-    date: NaiveDate,
+    date: Date,
 }
 
 #[test]
@@ -1533,10 +1534,12 @@ fn test_scalar_decimal_precision_is_total_capacity_at_declared_scale() {
 fn test_scalar_time_resolutions_apply_to_utc_and_naive_getters() {
     let plan = map_plan(TypeMetadata::of::<ScalarTimeFixture>()).expect("time binding");
     let model = ScalarTimeFixture {
-        instant: DateTime::parse_from_rfc3339("2026-09-26T08:00:00.001Z")
-            .expect("instant")
-            .with_timezone(&Utc),
-        local: "08:00:00.001001".parse().expect("naive time"),
+        instant: UtcDateTime::parse("2026-09-26T08:00:00.001Z", &Rfc3339).expect("instant"),
+        local: Time::parse(
+            "08:00:00.001001",
+            &format_description!("[hour]:[minute]:[second].[subsecond]"),
+        )
+        .expect("time"),
     };
     let report = plan
         .validate_dynamic(DynamicRef::<Local>::new_any(&model), &ValidationOptions::default())
@@ -1573,12 +1576,8 @@ fn test_scalar_optional_none_skips_both_rules() {
 
     let present = ScalarOptionalFixture {
         amount: Some("1.234".parse().expect("decimal literal")),
-        instant: Some(
-            DateTime::parse_from_rfc3339("2026-09-26T08:00:00.001Z")
-                .expect("instant")
-                .with_timezone(&Utc),
-        ),
-        local: Some(NaiveTime::from_hms_milli_opt(8, 0, 0, 1).expect("local time")),
+        instant: Some(UtcDateTime::parse("2026-09-26T08:00:00.001Z", &Rfc3339).expect("instant")),
+        local: Some(Time::from_hms_milli(8, 0, 0, 1).expect("local time")),
     };
     let report = plan
         .validate_dynamic(DynamicRef::<Local>::new_any(&present), &ValidationOptions::default())

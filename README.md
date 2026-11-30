@@ -17,10 +17,10 @@ data generation, and REST query layers can then use the same model definition.
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.2", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.2", path = "../rs-model-metadata/derive" }
+qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
 qubit-id = "0.7"
-qubit-reflect = "0.2"
+qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 ```
 
 Create an independent application crate named `app` beside `rs-model-metadata`.
@@ -52,7 +52,7 @@ package:
 <!-- example: core/model-id -->
 ```toml
 [dependencies]
-qubit-model-id = { version = "0.2", path = "../rs-model-metadata/model-id" }
+qubit-model-id = { version = "0.3", path = "../rs-model-metadata/model-id" }
 ```
 
 ## Example: describe a user account

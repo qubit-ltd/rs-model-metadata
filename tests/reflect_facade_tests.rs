@@ -12,8 +12,6 @@ use std::any::Any;
 use std::sync::OnceLock;
 
 use bigdecimal::BigDecimal;
-use chrono::DateTime;
-use chrono::Utc;
 use qubit_datatype::DataType;
 use qubit_id::Id;
 use qubit_model_metadata::__private::ModelTypeSeal;
@@ -25,6 +23,7 @@ use qubit_model_metadata::registry::ModelRegistry;
 use qubit_reflect::Reflect;
 use qubit_reflect::ReflectionContext;
 use qubit_reflect::TypeDescriptor;
+use time::UtcDateTime;
 use uuid::Uuid;
 
 #[Reflect]
@@ -36,7 +35,7 @@ struct Impostor;
 #[Reflect]
 struct ExternalTypeFixture {
     id: Id,
-    created_at: DateTime<Utc>,
+    created_at: UtcDateTime,
     amount: BigDecimal,
     request_id: Uuid,
     data_type: DataType,

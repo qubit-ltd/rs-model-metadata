@@ -2,7 +2,7 @@
 
 [English](design.md) · [用户手册](user_guide.zh_CN.md) · [运行时设计](../../doc/design.zh_CN.md)
 
-本文对应 `qubit-model-derive` 0.2.0（Rust 1.94、edition 2024）。`qubit-reflect` 提供结构反射，这组宏在同一份 Rust 声明上增加领域语义；`qubit-model-metadata` 0.2.0 负责读取和解析生成结果。
+本文对应 `qubit-model-derive` 0.3.0（Rust 1.94、edition 2024）。`qubit-reflect` 提供结构反射，这组宏在同一份 Rust 声明上增加领域语义；`qubit-model-metadata` 0.3.0 负责读取和解析生成结果。
 
 ## 为什么把标注编译成元数据
 

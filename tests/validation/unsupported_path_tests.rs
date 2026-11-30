@@ -210,7 +210,7 @@ struct MissingCollectionAdapters {
 #[Model(no_redact, no_display, no_debug, no_serialize, no_deserialize)]
 struct UnsupportedTimeType {
     #[time(precision = second)]
-    date: chrono::NaiveDate,
+    date: time::Date,
 }
 
 #[Enum]

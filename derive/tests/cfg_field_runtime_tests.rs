@@ -97,7 +97,9 @@ fn test_cfg_field_feature_matrix() {
 }
 
 /// Copies the fixture and rewrites unpublished model dependencies to this
-/// checkout.
+/// checkout. Package validation sets `QUBIT_MODEL_METADATA_SOURCE_ROOT` so the
+/// archived test can still resolve the task sibling repositories; normal
+/// workspace tests fall back to `CARGO_MANIFEST_DIR`.
 ///
 /// # Parameters
 /// * `directory`: temporary parent directory for the copied fixture.
@@ -105,15 +107,31 @@ fn test_cfg_field_feature_matrix() {
 /// # Returns
 /// The manifest path of the prepared fixture.
 fn prepare_fixture(directory: &Path) -> PathBuf {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let source = root.join("tests/runtime-fixtures/cfg-fields");
+    let manifest_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let source_root = std::env::var_os("QUBIT_MODEL_METADATA_SOURCE_ROOT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| manifest_root.clone());
+    let derive_root = if source_root.join("derive/Cargo.toml").is_file() {
+        source_root.join("derive")
+    } else {
+        source_root
+    };
+    let source = derive_root.join("tests/runtime-fixtures/cfg-fields");
     let destination = directory.join("cfg-fields");
     fs::create_dir_all(destination.join("src")).unwrap();
     fs::copy(source.join("src/lib.rs"), destination.join("src/lib.rs")).unwrap();
     fs::copy(source.join("Cargo.lock"), destination.join("Cargo.lock")).unwrap();
     let manifest = fs::read_to_string(source.join("Cargo.toml")).unwrap()
-        .replace("qubit-model-derive = { path = \"../../../\", version = \"^0.2\" }", &format!("qubit-model-derive = {{ path = \"{}\", version = \"^0.2\" }}", root.display()))
-        .replace("model_runtime = { package = \"qubit-model-metadata\", path = \"../../../../\", features = [\"generic\"] , version = \"^0.2\" }", &format!("model_runtime = {{ package = \"qubit-model-metadata\", path = \"{}\", features = [\"generic\"], version = \"^0.2\" }}", root.join("..").display()));
+        .replace("qubit-model-derive = { path = \"../../../\", version = \"^0.3\" }", &format!("qubit-model-derive = {{ path = \"{}\", version = \"^0.3\" }}", derive_root.display()))
+        .replace("model_runtime = { package = \"qubit-model-metadata\", path = \"../../../../\", features = [\"generic\"] , version = \"^0.3\" }", &format!("model_runtime = {{ package = \"qubit-model-metadata\", path = \"{}\", features = [\"generic\"], version = \"^0.3\" }}", derive_root.join("..").display()));
+    let reflect_path = derive_root.join("../../rs-reflect");
+    let manifest = manifest.replace(
+        "qubit-reflect = { version = \"^0.3\", path = \"../../../../../rs-reflect\" }",
+        &format!(
+            "qubit-reflect = {{ version = \"^0.3\", path = \"{}\" }}",
+            reflect_path.display()
+        ),
+    );
     fs::write(destination.join("Cargo.toml"), manifest).unwrap();
     destination.join("Cargo.toml")
 }

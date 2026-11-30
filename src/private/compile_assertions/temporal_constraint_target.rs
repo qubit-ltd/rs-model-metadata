@@ -11,11 +11,10 @@
 use std::rc::Rc;
 use std::sync::Arc;
 
-use chrono::DateTime;
-use chrono::NaiveDate;
-use chrono::NaiveDateTime;
-use chrono::NaiveTime;
-use chrono::TimeZone;
+use time::Date;
+use time::PrimitiveDateTime;
+use time::Time;
+use time::UtcDateTime;
 
 /// Marks temporal values accepted by time constraints.
 #[doc(hidden)]
@@ -23,10 +22,10 @@ pub trait TemporalConstraintTarget {
     // empty
 }
 
-impl<Tz: TimeZone + 'static> TemporalConstraintTarget for DateTime<Tz> {}
-impl TemporalConstraintTarget for NaiveDate {}
-impl TemporalConstraintTarget for NaiveDateTime {}
-impl TemporalConstraintTarget for NaiveTime {}
+impl TemporalConstraintTarget for UtcDateTime {}
+impl TemporalConstraintTarget for Date {}
+impl TemporalConstraintTarget for PrimitiveDateTime {}
+impl TemporalConstraintTarget for Time {}
 impl<T: TemporalConstraintTarget> TemporalConstraintTarget for Option<T> {}
 
 /// Implements the temporal target marker for pointer-like wrappers.

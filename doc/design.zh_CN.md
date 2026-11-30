@@ -2,7 +2,7 @@
 
 [English](design.md) · [用户手册](user_guide.zh_CN.md) · [派生宏设计](../derive/doc/design.zh_CN.md)
 
-本文对应 `qubit-model-metadata` 0.2.0（Rust 1.94、edition 2024）。`qubit-reflect` 描述 Rust 结构，`qubit-model-derive` 为领域声明增加业务语义，本运行时让其他库读取这些语义并解析其关系。持久化和应用策略由消费者决定。
+本文对应 `qubit-model-metadata` 0.3.0（Rust 1.94、edition 2024）。`qubit-reflect` 描述 Rust 结构，`qubit-model-derive` 为领域声明增加业务语义，本运行时让其他库读取这些语义并解析其关系。持久化和应用策略由消费者决定。
 
 ## 领域语义与消费者
 
@@ -47,10 +47,10 @@ ReflectionContext 快照 --> ModelRegistry --> StructureResolver --> ModelGraph
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.2", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.2", path = "../rs-model-metadata/derive" }
+qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
 qubit-id = "0.7"
-qubit-reflect = "0.2"
+qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 ```
 
 <!-- example: core/design-context -->
@@ -165,9 +165,9 @@ Entity/Enum 字段的每次嵌套角色查询都拥有本地 `TypeId` 集合，�
 <!-- example: validation -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.2", path = "../rs-model-metadata", features = ["validation"] }
-qubit-model-derive = { version = "0.2", path = "../rs-model-metadata/derive" }
-qubit-reflect = "0.2"
+qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", features = ["validation"] }
+qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
+qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 qubit-validator = "0.1.0"
 
 ```

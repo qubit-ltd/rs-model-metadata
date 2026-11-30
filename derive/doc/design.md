@@ -2,7 +2,7 @@
 
 [简体中文](design.zh_CN.md) · [User guide](user_guide.md) · [Runtime design](../../doc/design.md)
 
-This document describes `qubit-model-derive` 0.2.0 (Rust 1.94, edition 2024). `qubit-reflect` supplies structural reflection; these macros attach domain semantics to the same Rust declarations. `qubit-model-metadata` 0.2.0 exposes and resolves the result.
+This document describes `qubit-model-derive` 0.3.0 (Rust 1.94, edition 2024). `qubit-reflect` supplies structural reflection; these macros attach domain semantics to the same Rust declarations. `qubit-model-metadata` 0.3.0 exposes and resolves the result.
 
 ## Why annotations become metadata
 

@@ -262,8 +262,8 @@ the previous configuration setters are removed. Runtime and derive remain
 
 The real downstream boundary is CredentialInfo nested under an optional testkit
 wrapper and at two use sites. The full PersonInfo graph still resolves; its
-`delete_time` uses supported `DateTime<Utc>` precision checks: `Some` executes and
-`None` skips its inner constraint. Unsupported `NaiveDate` declarations still fail before execution. Do not remove that constraint or add opaque to obtain a green test.
+`delete_time` uses supported `UtcDateTime` precision checks: `Some` executes and
+`None` skips its inner constraint. Unsupported `Date` declarations still fail before execution. Do not remove that constraint or add opaque to obtain a green test.
 
 Keep property_output benchmarks and add 1/8/32-field independent-impl cold assembly,
 warm property queries, graph building, plan binding, and execution measurements.
@@ -286,7 +286,7 @@ and final CI remain separate acceptance gates recorded in the ledger.
 | --- | --- |
 | Outer Map entry count | Generated readable `HashMap`/`BTreeMap` length adapter; field path reports |
 | Decimal / Money | Exact `BigDecimal`, including Option; scale, `DECIMAL(p,s)` precision and range; no rounding |
-| Time precision | `DateTime<Utc>`, `NaiveDateTime`, `NaiveTime`: second/millisecond/microsecond/nanosecond; `NaiveDate` is rejected |
+| Time precision | `UtcDateTime`, `PrimitiveDateTime`, `Time`: second/millisecond/microsecond/nanosecond; `Date` is rejected |
 | Option | `None` skips inner constraints; `Some` executes; build still checks the concrete type |
 | Selector constraints/dependencies; MapKey/MapValue; container model interiors | `UnsupportedExecution`; outer support does not imply inner traversal |
 | Enum/raw wrappers and recursive paths | Reachable work is discovered; unsupported use paths fail both capabilities and plan construction; no-work wrappers can pass |

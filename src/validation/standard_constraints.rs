@@ -37,7 +37,6 @@ pub(crate) use standard_target::StandardTarget;
 #[cfg(test)]
 #[allow(clippy::items_after_test_module)]
 mod tests {
-    use chrono::NaiveTime;
     use qubit_validation_rules::ids;
     use qubit_validation_rules::registrations;
     use qubit_validator::BindErrorKind;
@@ -45,6 +44,7 @@ mod tests {
     use qubit_validator::NamedValidationArgument;
     use qubit_validator::ValidationArgument;
     use qubit_validator::ValidatorRegistry;
+    use time::Time;
 
     use super::StandardRule;
     use super::build_builtin_registry;
@@ -97,7 +97,7 @@ mod tests {
                 assert_eq!(args[0].name(), "precision");
                 assert_eq!(args[0].value(), ValidationArgument::String(expected));
                 registry
-                    .bind(id.as_str(), InputType::of::<NaiveTime>(), args)
+                    .bind(id.as_str(), InputType::of::<Time>(), args)
                     .expect("time precision must bind");
             });
             assert_eq!(count, 1);

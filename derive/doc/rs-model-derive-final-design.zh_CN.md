@@ -390,8 +390,8 @@ runtime/derive 保持 0.1.0，当前清单设置 `publish = false`，
 不引入全局 validator plan 缓存。
 
 真实下游使用生产 CredentialInfo，验证 Option 包装及两个独立位置。完整 PersonInfo 结构图应可解析，
-delete_time 使用受支持的 `DateTime<Utc>` precision 检查，`Some` 执行、`None` 跳过内层约束；
-不支持的 `NaiveDate` 声明仍在执行前拒绝；
+delete_time 使用受支持的 `UtcDateTime` precision 检查，`Some` 执行、`None` 跳过内层约束；
+不支持的 `Date` 声明仍在执行前拒绝；
 不得删除该约束或增加 opaque 获得绿色测试。
 
 保留 property_output；新增 1/8/32 字段、多独立 impl 的冷组装、热 Property 查询、图构建、绑定与执行基准。
@@ -410,7 +410,7 @@ README/指南的实际 Rust 代码块，不能以近似副本替代。接口规�
 | --- | --- |
 | 外层 Map entry count | 生成的 `HashMap`/`BTreeMap` 可读长度适配器；违规报告在字段路径 |
 | Decimal / Money | 准确的 `BigDecimal` 及 Option；检查 scale、`DECIMAL(p,s)` precision 和区间，不舍入 |
-| Time precision | 支持 `DateTime<Utc>`、`NaiveDateTime`、`NaiveTime` 的秒/毫秒/微秒/纳秒精度；拒绝 `NaiveDate` |
+| Time precision | 支持 `UtcDateTime`、`PrimitiveDateTime`、`Time` 的秒/毫秒/微秒/纳秒精度；拒绝 `Date` |
 | Option | `None` 跳过内层约束，`Some` 执行；构建时仍检查具体类型 |
 | selector 内约束或依赖、MapKey/MapValue、容器内模型 | `UnsupportedExecution`；外层支持不能推导内部遍历能力 |
 | Enum/raw wrapper 与递归路径 | 发现可达工作后，不支持的使用路径在能力检查和计划构建时明确拒绝；无工作包装可以通过 |

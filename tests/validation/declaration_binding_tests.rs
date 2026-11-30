@@ -14,7 +14,6 @@ use std::error::Error;
 use std::ptr::eq;
 use std::sync::Arc;
 
-use chrono::NaiveDate;
 use qubit_model_derive::Enum;
 use qubit_model_derive::Model;
 use qubit_model_derive::ModelImpl;
@@ -52,6 +51,7 @@ use qubit_validator::ValidatorSignature;
 use qubit_validator::ViolationCode;
 use qubit_validator::ViolationDraft;
 use qubit_validator::prepare_text_with_context;
+use time::Date;
 
 thread_local! {
     static OPTIONAL_PARENT_GETTER_CALLS: Cell<usize> = const { Cell::new(0) };
@@ -794,7 +794,7 @@ struct Mixed {
     #[validator(id = "binding.missing")]
     z_missing: String,
     #[time(precision = second)]
-    a_date: NaiveDate,
+    a_date: Date,
 }
 #[Model]
 struct Counted {

@@ -9,14 +9,13 @@
 //! Field overlays preserve concrete, opaque, and symbolic type facts.
 
 use bigdecimal::BigDecimal;
-use chrono::DateTime;
-use chrono::Utc;
 use qubit_model_derive::Model;
 use qubit_model_metadata::metadata::FieldAttributeMetadata;
 use qubit_model_metadata::metadata::TemporalPrecision;
 use qubit_model_metadata::metadata::TypeMetadata;
 use qubit_reflect::ReflectionContext;
 use qubit_reflect::descriptor::TypeExpressionKind;
+use time::UtcDateTime;
 
 #[Model(no_redact, no_display, no_debug, no_serialize, no_deserialize)]
 struct Fields {
@@ -89,7 +88,7 @@ struct PrecisionFields {
     #[decimal(precision = 8, scale = 2, min = "1.25", max = "9.75")]
     amount: BigDecimal,
     #[time(precision = second)]
-    instant: DateTime<Utc>,
+    instant: UtcDateTime,
     #[text(non_blank)]
     name: String,
 }

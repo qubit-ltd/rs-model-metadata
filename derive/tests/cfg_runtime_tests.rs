@@ -76,7 +76,15 @@ fn test_cfg_accessor_feature_matrix() {
 /// Copies the standalone fixture and points its reflect dependency at the
 /// explicitly selected integration checkout when the test runs in a worktree.
 fn prepare_cfg_fixture(directory: &Path) -> PathBuf {
-    let package_root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let manifest_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let source_root = std::env::var_os("QUBIT_MODEL_METADATA_SOURCE_ROOT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| manifest_root.clone());
+    let package_root = if source_root.join("derive/Cargo.toml").is_file() {
+        source_root.join("derive")
+    } else {
+        source_root
+    };
     let source = package_root.join("tests/runtime-fixtures/cfg-accessors");
     let destination = directory.join("cfg-accessors");
     fs::create_dir_all(destination.join("src")).expect("fixture sources");
@@ -91,23 +99,23 @@ fn prepare_cfg_fixture(directory: &Path) -> PathBuf {
     let manifest = fs::read_to_string(source.join("Cargo.toml")).expect("fixture manifest");
     let manifest = manifest
         .replace(
-            "qubit-model-derive = { path = \"../../../\", version = \"^0.2\" }",
+            "qubit-model-derive = { path = \"../../../\", version = \"^0.3\" }",
             &format!(
-                "qubit-model-derive = {{ path = \"{}\", version = \"^0.2\" }}",
+                "qubit-model-derive = {{ path = \"{}\", version = \"^0.3\" }}",
                 package_root.display()
             ),
         )
         .replace(
-            "model_runtime = { package = \"qubit-model-metadata\", path = \"../../../../\", features = [\"generic\"] , version = \"^0.2\" }",
+            "model_runtime = { package = \"qubit-model-metadata\", path = \"../../../../\", features = [\"generic\"] , version = \"^0.3\" }",
             &format!(
-                "model_runtime = {{ package = \"qubit-model-metadata\", path = \"{}\", features = [\"generic\"], version = \"^0.2\" }}",
+                "model_runtime = {{ package = \"qubit-model-metadata\", path = \"{}\", features = [\"generic\"], version = \"^0.3\" }}",
                 package_root.join("..").display()
             ),
         )
         .replace(
-            "qubit-reflect = { path = \"../../../../../rs-reflect\", version = \"^0.2\" }",
+            "qubit-reflect = { version = \"^0.3\", path = \"../../../../../rs-reflect\" }",
             &format!(
-                "qubit-reflect = {{ path = \"{}\", version = \"^0.2\" }}",
+                "qubit-reflect = {{ path = \"{}\", version = \"^0.3\" }}",
                 reflect_root.display()
             ),
         );

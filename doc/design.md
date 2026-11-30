@@ -2,7 +2,7 @@
 
 [简体中文](design.zh_CN.md) · [User guide](user_guide.md) · [Derive design](../derive/doc/design.md)
 
-This document describes `qubit-model-metadata` 0.2.0 (Rust 1.94, edition 2024). `qubit-reflect` describes Rust structure; `qubit-model-derive` adds business semantics to domain declarations; this runtime makes those semantics available to other libraries and resolves their relationships. Persistence and application policy belong to consumers.
+This document describes `qubit-model-metadata` 0.3.0 (Rust 1.94, edition 2024). `qubit-reflect` describes Rust structure; `qubit-model-derive` adds business semantics to domain declarations; this runtime makes those semantics available to other libraries and resolves their relationships. Persistence and application policy belong to consumers.
 
 ## Domain semantics and consumers
 
@@ -67,10 +67,10 @@ it into a model registry, and looks up the registered model:
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.2", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.2", path = "../rs-model-metadata/derive" }
+qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
 qubit-id = "0.7"
-qubit-reflect = "0.2"
+qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 ```
 
 <!-- example: core/design-context -->
@@ -158,9 +158,9 @@ This complete program builds and reuses a plan for a concrete value:
 <!-- example: validation -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.2", path = "../rs-model-metadata", features = ["validation"] }
-qubit-model-derive = { version = "0.2", path = "../rs-model-metadata/derive" }
-qubit-reflect = "0.2"
+qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", features = ["validation"] }
+qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
+qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 qubit-validator = "0.1.0"
 
 ```

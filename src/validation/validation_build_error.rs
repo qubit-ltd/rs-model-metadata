@@ -38,7 +38,7 @@ use crate::validation::standard_constraints;
 /// # Examples
 ///
 /// ```
-/// use chrono::NaiveDate;
+/// use time::Date;
 /// use qubit_model_derive::Model;
 /// use qubit_model_metadata::metadata::TypeMetadata;
 /// use qubit_model_metadata::registry::ModelRegistry;
@@ -48,14 +48,14 @@ use crate::validation::standard_constraints;
 /// use qubit_model_metadata::validation::ValidationCapabilities;
 ///
 /// #[Model(no_serialize, no_deserialize)]
-/// struct Record { #[time(precision = second)] created: NaiveDate }
+/// struct Record { #[time(precision = second)] created: Date }
 /// # fn main() {
 /// let root = TypeMetadata::of::<Record>();
 /// let models = ModelRegistry::try_global().expect("model registry");
 /// let graph = StructureResolver::for_static_roots(models, [root])
 ///     .resolve().expect("record metadata is structurally valid");
 /// let errors = ValidationCapabilities::check(root, &graph)
-///     .expect_err("NaiveDate precision execution is not supported");
+///     .expect_err("Date precision execution is not supported");
 /// assert_eq!(errors[0].kind(), ValidationBuildErrorKind::UnsupportedExecution);
 /// assert!(errors[0].source_error().is_none());
 /// # }

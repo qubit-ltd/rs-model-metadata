@@ -15,10 +15,10 @@
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.2", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.2", path = "../rs-model-metadata/derive" }
+qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
 qubit-id = "0.7"
-qubit-reflect = "0.2"
+qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 ```
 
 请在 `rs-model-metadata` 的父目录下新建独立的应用 crate `app`。CI 中对应
@@ -46,7 +46,7 @@ validation 安装方式见运行时指南。
 <!-- example: core/model-id -->
 ```toml
 [dependencies]
-qubit-model-id = { version = "0.2", path = "../rs-model-metadata/model-id" }
+qubit-model-id = { version = "0.3", path = "../rs-model-metadata/model-id" }
 ```
 
 ## 示例：声明用户账号
