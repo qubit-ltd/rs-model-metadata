@@ -1,4 +1,4 @@
 # relative git root<TAB>repository URL<TAB>default branch
-../rs-datatype	https://github.com/qubit-ltd/rs-datatype.git	fe4c5d61f49876c8b42e1201f9742add82987ec6
-../rs-validation-rules	https://github.com/qubit-ltd/rs-validation-rules.git	efb0fe217c4336aa6ecfc9dc164cc4832c16e953
+../rs-datatype	https://github.com/qubit-ltd/rs-datatype.git	9a0d94864df474576c248f6f58ee4d5104e9b458
+../rs-validation-rules	https://github.com/qubit-ltd/rs-validation-rules.git	aa8e52326ce5c8edea5a4c078e85153ecc5f3a63
 ../rs-reflect	https://github.com/qubit-ltd/rs-reflect.git	2b2954953aeec401900adb20af9eb67599f34287

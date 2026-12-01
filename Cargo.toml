@@ -43,8 +43,8 @@ validation = ["dep:qubit-validation-rules", "dep:qubit-validator", "qubit-valida
 
 [dependencies]
 bitflags = "^2.10"
-bigdecimal = "^0.4"
-time = { version = "^0.3", default-features = false, features = ["std", "serde", "formatting", "parsing", "macros"] }
+bigdecimal = "^0.4.9"
+time = { version = "^0.3.41", default-features = false, features = ["std", "serde", "formatting", "parsing", "macros"] }
 serde = { version = "^1.0", features = ["derive"] }
 thiserror = "^2.0"
 
