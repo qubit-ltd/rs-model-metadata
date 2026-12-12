@@ -130,10 +130,6 @@ fn test_documented_installation_paths() {
         &parent.join("rs-reflect"),
     );
     symlink_directory(
-        &root.parent().expect("sibling worktree parent").join("rs-datatype"),
-        &parent.join("rs-datatype"),
-    );
-    symlink_directory(
         &root
             .parent()
             .expect("sibling worktree parent")
@@ -415,7 +411,7 @@ fn check_raw_installation_identity(metadata: &Value, installation: &str, root: &
     }
     if matches!(installation, "core" | "validation" | "codec") {
         assert_path_package(packages, "qubit-reflect", &parent.join("rs-reflect"), context);
-        assert_path_package(packages, "qubit-datatype", &parent.join("rs-datatype"), context);
+        assert_registry_package(packages, "qubit-datatype", context);
     }
     if installation == "validation" {
         assert_registry_package(packages, "qubit-validator", context);
