@@ -41,7 +41,7 @@ serde_json = "^1.0"
 trybuild = "^1.0"
 
 qubit-codec = { version = "^0.17", features = ["registry"] }
-qubit-id = "^0.7"
+qubit-id = "^0.8"
 qubit-reflect = { version = "^0.3", path = "../../rs-reflect" }
-qubit-validator = { version = "^0.1" }
+qubit-validator = { version = "^0.2" }
 model_runtime = { package = "qubit-model-metadata", path = "../", features = ["generic"] }
