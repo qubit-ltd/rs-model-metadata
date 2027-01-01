@@ -473,8 +473,9 @@ impl<'ctx> PropertyAccessPath<'ctx> {
             if index + 1 == self.steps.len() {
                 let value = replacement.take().expect("replacement remains unused before the leaf");
                 return (if bypass_visibility {
-                    // SAFETY: `write_dynamic_unsafe` requires its caller to authorize
-                    // mutation through every private field in the compiled path.
+                    // SAFETY: `write_dynamic_unsafe` requires its caller to
+                    // authorize mutation through every private field in the
+                    // compiled path.
                     unsafe { step.property.set_dynamic_unsafe_in(self.context, current, value) }
                 } else {
                     step.property.set_dynamic_in(self.context, current, value)
@@ -492,8 +493,9 @@ impl<'ctx> PropertyAccessPath<'ctx> {
                 ));
             };
             let projected = if bypass_visibility {
-                // SAFETY: `write_dynamic_unsafe` requires its caller to authorize
-                // mutation through every private field in the compiled path.
+                // SAFETY: `write_dynamic_unsafe` requires its caller to
+                // authorize mutation through every private field in the
+                // compiled path.
                 unsafe { field.get_dynamic_mut_unsafe(current) }
             } else {
                 field.get_dynamic_mut(current)

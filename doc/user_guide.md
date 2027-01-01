@@ -4,7 +4,7 @@
 
 ## Purpose and audience
 
-This guide covers the 0.3.0 contract for framework authors. It uses a
+This guide covers the 0.4.0 contract for framework authors. It uses a
 user-directory scenario: inspect a model, resolve its indexed declarations, then
 bind optional execution services explicitly. Rust 1.94 and edition 2024 are
 required. The default feature set is empty; `generic`, `validation`, and `codec`
@@ -64,10 +64,10 @@ are needed for local consumer examples; published dependencies use crates.io ver
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
-qubit-id = "0.7"
-qubit-reflect = { version = "0.3", path = "../rs-reflect" }
+qubit-model-metadata = { version = "^0.4", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "^0.4", path = "../rs-model-metadata/derive" }
+qubit-id = "^0.9"
+qubit-reflect = "^0.4"
 ```
 
 For a library that only needs stable identity values, install the standalone
@@ -76,7 +76,7 @@ ID protocol directly:
 <!-- example: core/model-id -->
 ```toml
 [dependencies]
-qubit-model-id = { version = "0.3", path = "../rs-model-metadata/model-id" }
+qubit-model-id = { version = "^0.4", path = "../rs-model-metadata/model-id" }
 ```
 
 Use `qubit_model_id::{ModelId, ModelIdBuf, ModelIdError}` in that library.
@@ -230,10 +230,10 @@ independent programs**, declare execution API dependencies from the same checkou
 <!-- example: validation -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", features = ["validation"] }
-qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
-qubit-reflect = { version = "0.3", path = "../rs-reflect" }
-qubit-validator = "0.1.0"
+qubit-model-metadata = { version = "^0.4", path = "../rs-model-metadata", features = ["validation"] }
+qubit-model-derive = { version = "^0.4", path = "../rs-model-metadata/derive" }
+qubit-reflect = "^0.4"
+qubit-validator = "^0.2"
 
 ```
 
@@ -364,10 +364,10 @@ must execute the descriptor with a value of its exact registered type.
 <!-- example: codec -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", features = ["codec"] }
-qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
-qubit-reflect = { version = "0.3", path = "../rs-reflect" }
-qubit-codec = { version = "0.17", features = ["registry"] }
+qubit-model-metadata = { version = "^0.4", path = "../rs-model-metadata", features = ["codec"] }
+qubit-model-derive = { version = "^0.4", path = "../rs-model-metadata/derive" }
+qubit-reflect = "^0.4"
+qubit-codec = { version = "^0.18", features = ["registry"] }
 ```
 
 This complete program binds a registered codec, then observes the error for a

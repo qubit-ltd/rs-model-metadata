@@ -10,6 +10,7 @@
 
 use core::borrow::Borrow;
 use core::fmt;
+use core::str::FromStr;
 
 use super::ModelId;
 use super::ModelIdError;
@@ -104,6 +105,28 @@ impl TryFrom<&str> for ModelIdBuf {
     ///
     /// Returns [`ModelIdError`] when `value` violates the stable-ID protocol.
     fn try_from(value: &str) -> Result<Self, Self::Error> {
+        Self::parse(value)
+    }
+}
+
+impl FromStr for ModelIdBuf {
+    /// The validation error returned for an invalid model-ID string.
+    type Err = ModelIdError;
+
+    /// Parses and owns a dynamic model-ID string.
+    ///
+    /// # Parameters
+    ///
+    /// - `value`: The string to validate and copy.
+    ///
+    /// # Returns
+    ///
+    /// An owned model ID containing a copy of the validated string.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ModelIdError`] when `value` violates the stable-ID protocol.
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         Self::parse(value)
     }
 }

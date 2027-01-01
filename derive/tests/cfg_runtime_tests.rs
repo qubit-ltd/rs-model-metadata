@@ -99,25 +99,16 @@ fn prepare_cfg_fixture(directory: &Path) -> PathBuf {
     let manifest = fs::read_to_string(source.join("Cargo.toml")).expect("fixture manifest");
     let manifest = manifest
         .replace(
-            "qubit-model-derive = { path = \"../../../\", version = \"^0.3\" }",
-            &format!(
-                "qubit-model-derive = {{ path = \"{}\", version = \"^0.3\" }}",
-                package_root.display()
-            ),
+            "path = \"../../../\"",
+            &format!("path = \"{}\"", package_root.display()),
         )
         .replace(
-            "model_runtime = { package = \"qubit-model-metadata\", path = \"../../../../\", features = [\"generic\"] , version = \"^0.3\" }",
-            &format!(
-                "model_runtime = {{ package = \"qubit-model-metadata\", path = \"{}\", features = [\"generic\"], version = \"^0.3\" }}",
-                package_root.join("..").display()
-            ),
+            "path = \"../../../..\"",
+            &format!("path = \"{}\"", package_root.join("..").display()),
         )
         .replace(
             "qubit-reflect = { version = \"^0.3\", path = \"../../../../../rs-reflect\" }",
-            &format!(
-                "qubit-reflect = {{ path = \"{}\", version = \"^0.3\" }}",
-                reflect_root.display()
-            ),
+            &format!("qubit-reflect = {{ path = \"{}\" }}", reflect_root.display()),
         );
     fs::write(destination.join("Cargo.toml"), manifest).expect("fixture manifest copy");
     destination.join("Cargo.toml")

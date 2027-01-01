@@ -1,16 +1,16 @@
 [workspace.package]
-version = "0.3.0"
+version = "0.4.0"
+rust-version = "1.100.1"
 
 [package]
 name = "qubit-model-metadata"
 version.workspace = true
 edition = "2024"
-rust-version = "1.94"
+rust-version = "1.100.1"
 authors = ["Haixing Hu <starfish.hu@gmail.com>"]
 license = "Apache-2.0"
 repository = "https://github.com/qubit-ltd/rs-model-metadata"
 description = "Static, strongly typed metadata for Rust domain models"
-homepage = "https://github.com/qubit-ltd/rs-model-metadata"
 readme = "README.md"
 keywords = ["metadata", "model", "reflection", "qubit", "rust"]
 categories = ["data-structures", "development-tools"]
@@ -43,27 +43,27 @@ validation = ["dep:qubit-validation-rules", "dep:qubit-validator", "qubit-valida
 
 [dependencies]
 bitflags = "^2.10"
-bigdecimal = "^0.4.9"
-time = { version = "^0.3.41", default-features = false, features = ["std", "serde", "formatting", "parsing", "macros"] }
+bigdecimal = "^0.4"
+time = { version = "^0.3", default-features = false, features = ["std", "serde", "formatting", "parsing", "macros"] }
 serde = { version = "^1.0", features = ["derive"] }
 thiserror = "^2.0"
 
-qubit-id = { version = "^0.8", features = ["serde"] }
-qubit-codec = { version = "^0.17", features = ["registry"], optional = true }
+qubit-id = { version = "^0.9", features = ["serde"] }
+qubit-codec = { version = "^0.18", features = ["registry"], optional = true }
 qubit-validator = { version = "^0.2", optional = true }
 qubit-validation-rules = { version = "^0.3", default-features = false, optional = true }
-qubit-reflect = { version = "^0.3", path = "../rs-reflect", default-features = false, features = ["derive", "ecosystem-types", "qubit-types"] }
-qubit-redact = { version = "^0.11", features = ["derive", "serde", "json", "bigdecimal"] }
-qubit-model-id = { version = "^0.3", path = "model-id" }
+qubit-reflect = { version = "^0.4", default-features = false, features = ["derive", "ecosystem-types", "qubit-types"] }
+qubit-redact = { version = "^0.13", features = ["derive", "serde", "json", "bigdecimal"] }
+qubit-model-id = { version = "^0.4", path = "model-id" }
 
 [dev-dependencies]
 criterion = "^0.8"
 serde_json = "^1.0"
 trybuild = "^1.0"
 uuid = "^1.29"
-qubit-datatype = "^0.16"
-qubit-codec = { version = "^0.17", features = ["registry"] }
-qubit-model-derive = { path = "derive" }
+qubit-datatype = "^0.18"
+qubit-codec = { version = "^0.18", features = ["registry"] }
+qubit-model-derive = { path = "derive", version = "^0.4" }
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(coverage)'] }

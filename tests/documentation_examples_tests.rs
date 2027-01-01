@@ -289,20 +289,15 @@ fn guide_fences(root: &Path) -> Vec<Fence> {
     )
 }
 
-/// Markdown uses checkout paths only for unpublished model crates. Resolve
-/// only that root, leaving published dependencies on their registry identity.
+/// Markdown uses checkout paths only for unpublished model crates. Published
+/// dependencies keep their registry identity.
 fn prepare_consumer(directory: &Path, root: &Path, manifest: &str, source: &str) {
     fs::create_dir_all(directory.join("src")).expect("consumer sources");
     assert!(root.is_dir(), "checkout root {} exists", root.display());
     let absolute = root.to_str().expect("UTF-8 checkout path");
     assert!(!absolute.chars().any(char::is_control), "printable checkout path");
     let escaped = absolute.replace('\\', "\\\\").replace('"', "\\\"");
-    let reflect = root.parent().expect("sibling worktree parent").join("rs-reflect");
-    let reflect = reflect.to_str().expect("UTF-8 sibling worktree path");
-    let reflect = reflect.replace('\\', "\\\\").replace('"', "\\\"");
-    let dependencies = manifest
-        .replace("../rs-model-metadata", &escaped)
-        .replace("../rs-reflect", &reflect);
+    let dependencies = manifest.replace("../rs-model-metadata", &escaped);
     // Package/workspace scaffolding is independent of dependency configuration.
     let package = concat!(
         "[package]\n",
@@ -410,17 +405,12 @@ fn check_raw_installation_identity(metadata: &Value, installation: &str, root: &
         );
     }
     if matches!(installation, "core" | "validation" | "codec") {
-        assert_path_package(packages, "qubit-reflect", &parent.join("rs-reflect"), context);
+        assert_registry_package(packages, "qubit-reflect", context);
         assert_registry_package(packages, "qubit-datatype", context);
     }
     if installation == "validation" {
         assert_registry_package(packages, "qubit-validator", context);
-        assert_path_package(
-            packages,
-            "qubit-validation-rules",
-            &parent.join("rs-validation-rules"),
-            context,
-        );
+        assert_registry_package(packages, "qubit-validation-rules", context);
     }
     if matches!(installation, "core" | "validation" | "codec") {
         let nodes = metadata["resolve"]["nodes"].as_array().expect("resolved nodes");
@@ -455,23 +445,6 @@ fn assert_registry_package(packages: &[Value], name: &str, context: &str) {
         package["source"].as_str(),
         Some("registry+https://github.com/rust-lang/crates.io-index"),
         "{context}: {name} must resolve from crates.io"
-    );
-}
-
-fn assert_path_package(packages: &[Value], name: &str, directory: &Path, context: &str) {
-    let package = packages
-        .iter()
-        .find(|package| package["name"] == name)
-        .unwrap_or_else(|| panic!("{context}: missing package {name}"));
-    let expected = directory.join("Cargo.toml").canonicalize().expect("sibling manifest");
-    let actual = package["manifest_path"]
-        .as_str()
-        .map(PathBuf::from)
-        .and_then(|path| path.canonicalize().ok());
-    assert_eq!(
-        actual.as_deref(),
-        Some(expected.as_path()),
-        "{context}: {name} must resolve to the sibling worktree"
     );
 }
 

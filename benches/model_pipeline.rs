@@ -13,6 +13,8 @@
 //! printed before Criterion runs. Use `--cold-properties` to run only these
 //! observations in a fresh process. Repeated lookups are never labelled cold.
 
+#![allow(clippy::large_unopt_stack_frames)]
+
 #[path = "model_pipeline/fixtures.rs"]
 mod fixtures;
 
@@ -266,7 +268,8 @@ fn pipeline(criterion: &mut Criterion, reflection: &ReflectionContext, roots: &[
     }
     properties.finish();
 
-    // Prime every registry entry before Criterion starts measuring cached lookup.
+    // Prime every registry entry before Criterion starts measuring cached
+    // lookup.
     for &(root, _) in roots {
         models.properties_for(root).expect("warm model properties");
     }

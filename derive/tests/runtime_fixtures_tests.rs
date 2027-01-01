@@ -131,7 +131,8 @@ fn run_linked_fixture(fixture_root: &Path, target_dir: &Path, binary: &str) -> s
 /// unpublished packages in this repository. Published dependencies stay on
 /// crates.io.
 fn prepare_runtime_fixtures(source_root: &Path, scratch: &Path) -> PathBuf {
-    let destination_root = scratch.join("runtime-fixtures");
+    let scratch_root = scratch.canonicalize().expect("fixture scratch root");
+    let destination_root = scratch_root.join("runtime-fixtures");
     copy_tree(source_root, &destination_root);
     rewrite_fixture_manifests(source_root, &destination_root, source_root, &destination_root);
     destination_root

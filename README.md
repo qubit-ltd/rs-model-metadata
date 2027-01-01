@@ -2,7 +2,7 @@
 
 [![Rust CI](https://github.com/qubit-ltd/rs-model-metadata/actions/workflows/ci.yml/badge.svg)](https://github.com/qubit-ltd/rs-model-metadata/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://qubit-ltd.github.io/rs-model-metadata/coverage-badge.json)](https://qubit-ltd.github.io/rs-model-metadata/coverage/)
-[![Rust](https://img.shields.io/badge/rust-1.94+-blue.svg?logo=rust)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/rust-1.100.1+-blue.svg?logo=rust)](https://www.rust-lang.org)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![中文文档](https://img.shields.io/badge/文档-中文版-blue.svg)](README.zh_CN.md)
 
@@ -17,10 +17,10 @@ data generation, and REST query layers can then use the same model definition.
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
-qubit-id = "0.7"
-qubit-reflect = { version = "0.3", path = "../rs-reflect" }
+qubit-model-metadata = { version = "^0.4", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "^0.4", path = "../rs-model-metadata/derive" }
+qubit-id = "^0.9"
+qubit-reflect = "^0.4"
 ```
 
 Create an independent application crate named `app` beside `rs-model-metadata`.
@@ -52,7 +52,7 @@ package:
 <!-- example: core/model-id -->
 ```toml
 [dependencies]
-qubit-model-id = { version = "0.3", path = "../rs-model-metadata/model-id" }
+qubit-model-id = { version = "^0.4", path = "../rs-model-metadata/model-id" }
 ```
 
 ## Example: describe a user account

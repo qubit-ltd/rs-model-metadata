@@ -40,8 +40,8 @@ serde = { version = "^1.0", features = ["derive"] }
 serde_json = "^1.0"
 trybuild = "^1.0"
 
-qubit-codec = { version = "^0.17", features = ["registry"] }
-qubit-id = "^0.8"
-qubit-reflect = { version = "^0.3", path = "../../rs-reflect" }
+qubit-codec = { version = "^0.18", features = ["registry"] }
+qubit-id = "^0.9"
+qubit-reflect = { version = "^0.4" }
 qubit-validator = { version = "^0.2" }
-model_runtime = { package = "qubit-model-metadata", path = "../", features = ["generic"] }
+model_runtime = { package = "qubit-model-metadata", path = "..", features = ["generic"] }

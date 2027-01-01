@@ -2,7 +2,7 @@
 
 [![Rust CI](https://github.com/qubit-ltd/rs-model-metadata/actions/workflows/ci.yml/badge.svg)](https://github.com/qubit-ltd/rs-model-metadata/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://qubit-ltd.github.io/rs-model-metadata/coverage-badge.json)](https://qubit-ltd.github.io/rs-model-metadata/coverage/)
-[![Rust](https://img.shields.io/badge/rust-1.94+-blue.svg?logo=rust)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/rust-1.100.1+-blue.svg?logo=rust)](https://www.rust-lang.org)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![English Document](https://img.shields.io/badge/Document-English-blue.svg)](README.md)
 
@@ -15,10 +15,10 @@
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
-qubit-id = "0.7"
-qubit-reflect = { version = "0.3", path = "../rs-reflect" }
+qubit-model-metadata = { version = "^0.4", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "^0.4", path = "../rs-model-metadata/derive" }
+qubit-id = "^0.9"
+qubit-reflect = "^0.4"
 ```
 
 请在 `rs-model-metadata` 的父目录下新建独立的应用 crate `app`。CI 中对应
@@ -46,7 +46,7 @@ validation 安装方式见运行时指南。
 <!-- example: core/model-id -->
 ```toml
 [dependencies]
-qubit-model-id = { version = "0.3", path = "../rs-model-metadata/model-id" }
+qubit-model-id = { version = "^0.4", path = "../rs-model-metadata/model-id" }
 ```
 
 ## 示例：声明用户账号

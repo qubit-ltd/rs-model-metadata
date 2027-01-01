@@ -4,7 +4,7 @@
 
 ## 它解决什么问题
 
-本指南面向需要**读取和利用领域模型语义**的应用、框架及工具开发者，适用于 0.3.0。`rs-reflect` 提供 Rust 类型、字段和访问能力等语言层面的反射；领域业务还需要表达长度限制、唯一性、身份、引用及自定义规则。`qubit-model-derive` 用宏把这些事实标在领域对象上，`qubit-model-metadata` 则提供读取、注册和解析这些声明的入口。
+本指南面向需要**读取和利用领域模型语义**的应用、框架及工具开发者，适用于 0.4.0。`rs-reflect` 提供 Rust 类型、字段和访问能力等语言层面的反射；领域业务还需要表达长度限制、唯一性、身份、引用及自定义规则。`qubit-model-derive` 用宏把这些事实标在领域对象上，`qubit-model-metadata` 则提供读取、注册和解析这些声明的入口。
 
 同一份元数据可供不同消费者使用：验证器检查实际对象；随机对象生成器按约束准备数据库层或业务层测试数据；REST 查询层依据 `indexed` 等声明校验查询字段并构造过滤器。库提供**语义信息及其结构关系**，具体执行策略由消费者决定。例如，`unique` 说明必须满足领域唯一性，验证现有数据库记录需要调用方提供数据访问能力；`reference` 指明目标关系，准备已存在的测试对象需要调用方提供仓储能力。
 
@@ -49,10 +49,10 @@ edition = "2024"
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
-qubit-id = "0.7"
-qubit-reflect = { version = "0.3", path = "../rs-reflect" }
+qubit-model-metadata = { version = "^0.4", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "^0.4", path = "../rs-model-metadata/derive" }
+qubit-id = "^0.9"
+qubit-reflect = "^0.4"
 ```
 
 只需要稳定模型 ID 的库可单独依赖协议 crate：
@@ -60,7 +60,7 @@ qubit-reflect = { version = "0.3", path = "../rs-reflect" }
 <!-- example: core/model-id -->
 ```toml
 [dependencies]
-qubit-model-id = { version = "0.3", path = "../rs-model-metadata/model-id" }
+qubit-model-id = { version = "^0.4", path = "../rs-model-metadata/model-id" }
 ```
 
 下面从读取本地语义开始，解析两个模型的关系，并检查查询声明。把完整程序保存为 `app/src/main.rs`，在 `app/` 目录运行 `cargo run`。`User` 和 `PersonInfo` 在这个程序内声明，不需要先拼接声明指南中的代码。
@@ -128,11 +128,11 @@ assert!(declared);
 <!-- example: validation -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", features = ["validation"] }
-qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
-qubit-id = "0.7"
-qubit-reflect = { version = "0.3", path = "../rs-reflect" }
-qubit-validator = "0.1.0"
+qubit-model-metadata = { version = "^0.4", path = "../rs-model-metadata", features = ["validation"] }
+qubit-model-derive = { version = "^0.4", path = "../rs-model-metadata/derive" }
+qubit-id = "^0.9"
+qubit-reflect = "^0.4"
+qubit-validator = "^0.2"
 
 ```
 
@@ -282,10 +282,10 @@ codec、Value canonical codec、无 codec；Rust 类型形式的 codec 声明也
 <!-- example: codec -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", features = ["codec"] }
-qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
-qubit-reflect = { version = "0.3", path = "../rs-reflect" }
-qubit-codec = { version = "0.17", features = ["registry"] }
+qubit-model-metadata = { version = "^0.4", path = "../rs-model-metadata", features = ["codec"] }
+qubit-model-derive = { version = "^0.4", path = "../rs-model-metadata/derive" }
+qubit-reflect = "^0.4"
+qubit-codec = { version = "^0.18", features = ["registry"] }
 ```
 
 下面的完整程序先绑定已注册的 codec，再观察另一个模型引用缺失 codec ID 时返回的错误：

@@ -40,17 +40,17 @@ error: text min_bytes cannot exceed max_bytes
 60 |     value: String,
    |            ^^^^^^
 
-error[E0277]: the trait bound `u64: TextConstraintTarget` is not satisfied
+error[E0277]: the trait bound `u64: qubit_model_metadata::__private::v8::TextConstraintTarget` is not satisfied
   --> tests/ui_roles/fail/semantic_boundaries.rs:54:12
    |
 54 |     value: u64,
-   |            ^^^ the trait `TextConstraintTarget` is not implemented for `u64`
+   |            ^^^ the trait `qubit_model_metadata::__private::v8::TextConstraintTarget` is not implemented for `u64`
    |
-   = help: the following other types implement trait `TextConstraintTarget`:
+   = help: the following other types implement trait `qubit_model_metadata::__private::v8::TextConstraintTarget`:
              Arc<T>
              Box<T>
+             Option<T>
              Rc<T>
-             std::option::Option<T>
              std::string::String
              str
 note: required by a bound in `assert_text_unique`

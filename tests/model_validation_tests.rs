@@ -693,7 +693,7 @@ fn test_executes_hash_and_btree_map_key_and_value_selectors() {
     assert!(paths.iter().any(|path| path.ends_with(".<map-value>")));
     assert!(paths.iter().any(|path| path.starts_with("hash.<map-entry:0>")));
     assert!(paths.iter().any(|path| path.starts_with("tree.<map-entry:0>")));
-    for pair in paths.chunks_exact(2) {
+    for pair in paths.as_chunks::<2>().0 {
         assert!(pair[0].ends_with(".<map-key>"));
         assert!(pair[1].ends_with(".<map-value>"));
     }

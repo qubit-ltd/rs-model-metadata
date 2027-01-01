@@ -2,7 +2,7 @@
 
 [English](user_guide.md) · [设计文档](design.zh_CN.md) · [README](../README.zh_CN.md) · [运行时指南](../../doc/user_guide.zh_CN.md)
 
-本指南面向已有 Rust 开发经验的领域模型作者，适用于 0.3.0。需要声明某项业务语义时，可直接查[功能速查](#功能速查)；初次使用请先看实战场景，再看[元数据消费指南](../../doc/user_guide.zh_CN.md)。
+本指南面向已有 Rust 开发经验的领域模型作者，适用于 0.4.0。需要声明某项业务语义时，可直接查[功能速查](#功能速查)；初次使用请先看实战场景，再看[元数据消费指南](../../doc/user_guide.zh_CN.md)。
 
 ## 它解决什么问题
 
@@ -27,10 +27,10 @@ edition = "2024"
 <!-- example: core -->
 ```toml
 [dependencies]
-qubit-model-metadata = { version = "0.3", path = "../rs-model-metadata", default-features = false }
-qubit-model-derive = { version = "0.3", path = "../rs-model-metadata/derive" }
-qubit-id = "0.7"
-qubit-reflect = { version = "0.3", path = "../rs-reflect" }
+qubit-model-metadata = { version = "^0.4", path = "../rs-model-metadata", default-features = false }
+qubit-model-derive = { version = "^0.4", path = "../rs-model-metadata/derive" }
+qubit-id = "^0.9"
+qubit-reflect = "^0.4"
 ```
 
 ## 实战场景：声明用户与人员资料的业务关系

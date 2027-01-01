@@ -3,6 +3,11 @@ error[E0432]: unresolved import `qubit_model_metadata::__private::v7`
   |
 9 | use qubit_model_metadata::__private::v7;
   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--
-  |     |                                |
-  |     |                                help: a similar name exists in the module: `v8`
-  |     no `v7` in `__private`
+  |                                      |
+  |                                      no `v7` in `__private`
+  |
+help: a similar name exists in the module
+  |
+9 - use qubit_model_metadata::__private::v7;
+9 + use qubit_model_metadata::__private::v8;
+  |

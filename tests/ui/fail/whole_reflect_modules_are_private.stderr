@@ -8,4 +8,6 @@ error[E0432]: unresolved import `qubit_model_metadata::registry::ReflectRegistry
   --> tests/ui/fail/whole_reflect_modules_are_private.rs:10:5
    |
 10 | use qubit_model_metadata::registry::ReflectRegistry;
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `ReflectRegistry` in `registry`
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+   |                                     |
+   |                                     no `ReflectRegistry` in `registry`

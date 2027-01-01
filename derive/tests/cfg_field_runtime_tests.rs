@@ -121,9 +121,13 @@ fn prepare_fixture(directory: &Path) -> PathBuf {
     fs::create_dir_all(destination.join("src")).unwrap();
     fs::copy(source.join("src/lib.rs"), destination.join("src/lib.rs")).unwrap();
     fs::copy(source.join("Cargo.lock"), destination.join("Cargo.lock")).unwrap();
-    let manifest = fs::read_to_string(source.join("Cargo.toml")).unwrap()
-        .replace("qubit-model-derive = { path = \"../../../\", version = \"^0.3\" }", &format!("qubit-model-derive = {{ path = \"{}\", version = \"^0.3\" }}", derive_root.display()))
-        .replace("model_runtime = { package = \"qubit-model-metadata\", path = \"../../../../\", features = [\"generic\"] , version = \"^0.3\" }", &format!("model_runtime = {{ package = \"qubit-model-metadata\", path = \"{}\", features = [\"generic\"], version = \"^0.3\" }}", derive_root.join("..").display()));
+    let manifest = fs::read_to_string(source.join("Cargo.toml"))
+        .unwrap()
+        .replace("path = \"../../../\"", &format!("path = \"{}\"", derive_root.display()))
+        .replace(
+            "path = \"../../../..\"",
+            &format!("path = \"{}\"", derive_root.join("..").display()),
+        );
     let reflect_path = derive_root.join("../../rs-reflect");
     let manifest = manifest.replace(
         "qubit-reflect = { version = \"^0.3\", path = \"../../../../../rs-reflect\" }",
